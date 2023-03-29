@@ -10,10 +10,10 @@ package edu.ncsu.csc216.wolf_tickets.model.tickets;
  */
 public class ActiveTicketList extends AbstractCategory{
 	/*Constant holding the name of the Active Tickets list */
-	public static final String ACTIVE_TICKETS_NAME = "Active Tickets";
+	public static final String ACTIVE_TASKS_NAME = "Active Tickets";
 	
-	public ActiveTicketList(String categoryName, int completedCount) {
-		super(categoryName, completedCount);
+	public ActiveTicketList() {
+		super(ACTIVE_TASKS_NAME, 0);
 		// TODO Auto-generated constructor stub
 	}
 	
@@ -33,7 +33,7 @@ public class ActiveTicketList extends AbstractCategory{
 	 */
 	@Override
 	public void setCategoryName(String categoryName) {
-		this.categoryName = ACTIVE_TICKETS_NAME;
+		this.categoryName = ACTIVE_TASKS_NAME;
 	}
 
 	@Override
