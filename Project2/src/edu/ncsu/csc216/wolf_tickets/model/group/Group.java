@@ -52,7 +52,7 @@ public class Group {
 	}
 
 	/**
-	 * This method set the name of the group
+	 * This method sets the name of the group
 	 * 
 	 * @param groupName name of Group being defined
 	 */
