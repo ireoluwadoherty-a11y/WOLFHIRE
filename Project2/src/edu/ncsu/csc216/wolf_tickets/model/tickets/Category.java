@@ -8,24 +8,38 @@ package edu.ncsu.csc216.wolf_tickets.model.tickets;
  * @author Lyn Grimes
  *
  */
-public class Category extends AbstractCategory implements Comparable<Category>{
+public class Category extends AbstractCategory implements Comparable<Category> {
 
+	/**
+	 * Category Constructor with given name and index of the ticket
+	 * 
+	 * @param categoryName name of category
+	 * @param i            index of the Ticket
+	 */
 	public Category(String categoryName, int i) {
 		super(categoryName, i);
 	}
-	
+
+	/**
+	 * This method returns a 2D String array where the first column is the priority
+	 * of the Ticket, which is the index of the ticket in the list of tickets, and
+	 * the name of the Ticket.
+	 * 
+	 * @return 2D String array of Tickets
+	 */
 	@Override
 	public String[][] getTicketsAsArray() {
-		// TODO Auto-generated method stub
 		return null;
 	}
 
+	/**
+	 * This method compares the names of the Categories.
+	 * 
+	 * @return number of the categories
+	 */
 	@Override
 	public int compareTo(Category o) {
-		// TODO Auto-generated method stub
 		return 0;
 	}
-
-	
 
 }

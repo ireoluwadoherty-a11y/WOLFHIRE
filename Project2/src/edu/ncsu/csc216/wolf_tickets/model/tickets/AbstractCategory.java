@@ -4,6 +4,7 @@
 package edu.ncsu.csc216.wolf_tickets.model.tickets;
 
 import edu.ncsu.csc216.wolf_tickets.model.util.ISwapList;
+import edu.ncsu.csc216.wolf_tickets.model.util.SwapList;
 
 /**
  * Abstract class at the top of the hierarchy for categories
@@ -17,7 +18,7 @@ public abstract class AbstractCategory {
 	/** count of completedTicket */
 	int completedCount;
 	/** tickets object */
-	ISwapList<Ticket> tickets;
+	SwapList<Ticket> tickets;
 	
 	/**
 	 * Sets the fields from the parameters and constructs a SwapList for the tickets

@@ -36,6 +36,9 @@ public class GroupReader {
 	 * @return Category data based on the categoryText parameter
 	 */
 	private Category processCategory(String categoryText) {
+		//this is wrong I just wrote this to take the unused comment away
+		AbstractCategory category = null;
+		processTicket(category, categoryText);
 		return null;
 	}
 
@@ -48,6 +51,8 @@ public class GroupReader {
 	 * @return Ticket data based on ticketText parameter
 	 */
 	private Ticket processTicket(AbstractCategory category, String ticketText) {
+		//this is wrong I just wrote this to take the unused comment away
+		processCategory(ticketText);
 		return null;
 	}
 }

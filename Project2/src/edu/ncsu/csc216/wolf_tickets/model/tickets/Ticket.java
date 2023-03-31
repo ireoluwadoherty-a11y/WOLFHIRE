@@ -3,21 +3,37 @@
  */
 package edu.ncsu.csc216.wolf_tickets.model.tickets;
 
+import edu.ncsu.csc216.wolf_tickets.model.util.SwapList;
+
 /**
  * @author Merilyn Thomas
  * @author Lyn Grimes
  *
  */
 public class Ticket {
+	/** TicketName information */
 	private String ticketName;
+	/** Description of Ticket Information */
 	private String ticketDescription;
+	/** Checking if Ticket is Active */
 	private boolean active;
-	
+	/** Categories Object */
+	SwapList<Category> categories;
+
+	/**
+	 * Ticket Constructor
+	 * 
+	 * @param ticketName    name of Ticket
+	 * @param ticketDetails details of Ticket
+	 * @param active        Ticket Status
+	 */
 	public Ticket(String ticketName, String ticketDetails, boolean active) {
-		
+
 	}
 
 	/**
+	 * This method gets the name of Ticket
+	 * 
 	 * @return the ticketName
 	 */
 	public String getTicketName() {
@@ -25,6 +41,8 @@ public class Ticket {
 	}
 
 	/**
+	 * This method sets the Ticket name
+	 * 
 	 * @param ticketName the ticketName to set
 	 */
 	public void setTicketName(String ticketName) {
@@ -32,6 +50,8 @@ public class Ticket {
 	}
 
 	/**
+	 * This method gets the Ticket Description
+	 * 
 	 * @return the ticketDescription
 	 */
 	public String getTicketDescription() {
@@ -39,6 +59,8 @@ public class Ticket {
 	}
 
 	/**
+	 * This method sets the Ticket Description
+	 * 
 	 * @param ticketDescription the ticketDescription to set
 	 */
 	public void setTicketDescription(String ticketDescription) {
@@ -46,6 +68,8 @@ public class Ticket {
 	}
 
 	/**
+	 * This method checks if the Ticket is active or not
+	 * 
 	 * @return the active
 	 */
 	public boolean isActive() {
@@ -53,31 +77,49 @@ public class Ticket {
 	}
 
 	/**
+	 * This methods set the ticket to active
+	 * 
 	 * @param active the active to set
 	 */
 	public void setActive(boolean active) {
 		this.active = active;
 	}
-	
+
 	/**
-	 * @return
+	 * This method get the name of Category
+	 * 
+	 * @return the name of Category
 	 */
 	public String getCategoryName() {
 		return "";
 	}
-	
+
+	/**
+	 * If the AbstractCategory is NOT already registered with the Ticket the
+	 * AbstractCategory is added to the end of the categories field.
+	 * 
+	 * @param category input category being checked for registory
+	 */
 	public void addCategory(AbstractCategory category) {
-		
+
 	}
-	
+
+	/**
+	 * This method will complete the Ticket and notify the categories by sharing the
+	 * current Ticket instance via the Category.completeTicket(Ticket) method.
+	 */
 	public void completeTicket() {
-		
+
 	}
-	
+
+	/**
+	 * This method returns a string representation of the Ticket for printing to a
+	 * file.
+	 * 
+	 * @return string representation of Ticket
+	 */
 	public String toString() {
 		return "";
 	}
-	
-
 
 }

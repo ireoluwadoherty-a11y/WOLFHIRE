@@ -9,7 +9,7 @@ import edu.ncsu.csc216.wolf_tickets.model.tickets.AbstractCategory;
 import edu.ncsu.csc216.wolf_tickets.model.tickets.ActiveTicketList;
 import edu.ncsu.csc216.wolf_tickets.model.tickets.Category;
 import edu.ncsu.csc216.wolf_tickets.model.tickets.Ticket;
-import edu.ncsu.csc216.wolf_tickets.model.util.ISortedList;
+import edu.ncsu.csc216.wolf_tickets.model.util.SortedList;
 
 /**
  * @author Merilyn Thomas
@@ -24,9 +24,9 @@ public class Group {
 	/** activeTicketList object */
 	private ActiveTicketList activeTicketList;
 	/** currentCategory object */
-	private AbstractCategory curretnCategory;
+	private AbstractCategory currentCategory;
 	/** categories in sortedList object */
-	private ISortedList<Category> categories;
+	private SortedList<Category> categories;
 	
 	/**
 	 * Group constructor
@@ -83,6 +83,7 @@ public class Group {
 	 */
 	public void addCategory(Category category) {
 
+		categories.add(category);
 	}
 
 	/**
@@ -116,7 +117,7 @@ public class Group {
 	 * @return currentCategory of AbstractCategory object
 	 */
 	public AbstractCategory getCurrentCategory() {
-		return null;
+		return currentCategory;
 
 	}
 
@@ -134,6 +135,8 @@ public class Group {
 	 */
 	public void removeCategory() {
 
+		currentCategory = activeTicketList;
+		
 	}
 
 	/**
