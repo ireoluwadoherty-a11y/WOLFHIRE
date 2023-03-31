@@ -6,6 +6,11 @@ package edu.ncsu.csc216.wolf_tickets.model.tickets;
 import edu.ncsu.csc216.wolf_tickets.model.util.SwapList;
 
 /**
+ * Manages the data of a ticket. Each Ticket has a name, description, and a
+ * boolean that determines weather or not it is active. Tickets are stored in
+ * categories, and this class can access the name of the category the ticket is
+ * stored in.
+ * 
  * @author Merilyn Thomas
  * @author Lyn Grimes
  *

@@ -4,6 +4,10 @@
 package edu.ncsu.csc216.wolf_tickets.model.tickets;
 
 /**
+ * Manages the active ticket list. This is a category containing an ISwapList of
+ * the active tickets that will always be named "Active Tickets" and that is
+ * always constructed with no active tickets.
+ * 
  * @author Merilyn Thomas
  * @author Lyn Grimes
  *
