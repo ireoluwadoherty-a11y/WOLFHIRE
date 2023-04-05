@@ -137,9 +137,9 @@ public class Ticket {
 	public String toString() {
 		String activeLine;
 		if(isActive()) {
-			activeLine  = "*" + getTicketName() + "," + "active" + "\n";
+			activeLine  = "* " + getTicketName() + "," + "active" + "\n";
 		} else {
-			activeLine = "*" + getTicketName() + "\n";
+			activeLine = "* " + getTicketName() + "\n";
 		}
 		String description = getTicketDescription() + "\n";
 		String str = activeLine + description + "\n";

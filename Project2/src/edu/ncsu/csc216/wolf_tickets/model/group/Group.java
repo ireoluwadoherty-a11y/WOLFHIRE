@@ -5,6 +5,7 @@ package edu.ncsu.csc216.wolf_tickets.model.group;
 
 import java.io.File;
 
+import edu.ncsu.csc216.wolf_tickets.model.io.GroupWriter;
 import edu.ncsu.csc216.wolf_tickets.model.tickets.AbstractCategory;
 import edu.ncsu.csc216.wolf_tickets.model.tickets.ActiveTicketList;
 import edu.ncsu.csc216.wolf_tickets.model.tickets.Category;
@@ -38,6 +39,10 @@ public class Group {
 	 */
 	public Group(String groupName) {
 		setGroupName(groupName);
+		categories = new SortedList<Category>();
+		activeTicketList = new ActiveTicketList();
+		currentCategory = activeTicketList;
+		isChanged = true;
 	}
 
 	/**
@@ -46,7 +51,8 @@ public class Group {
 	 * @param groupFile file to be saved
 	 */
 	public void saveGroup(File groupFile) {
-
+		GroupWriter.writeGroupFile(groupFile, groupName, categories);
+		isChanged = false;
 	}
 
 	/**
@@ -64,6 +70,9 @@ public class Group {
 	 * @param groupName name of Group being defined
 	 */
 	public void setGroupName(String groupName) {
+		if (groupName == null || "".equals(groupName) || "Active Tickets".equals(groupName)) {
+			throw new IllegalArgumentException("Invalid name.");
+		}
 		this.groupName = groupName;
 	}
 
@@ -82,7 +91,11 @@ public class Group {
 	 * @param changed true if group has been changed, false otherwise
 	 */
 	public void setChanged(boolean changed) {
-
+		if (isChanged()) {
+			changed = true;
+		} else {
+			changed = false;
+		}
 	}
 
 	/**
@@ -91,8 +104,19 @@ public class Group {
 	 * @param category retrieved from Category
 	 */
 	public void addCategory(Category category) {
-
-		categories.add(category);
+		Category category1 = new Category(category.getCategoryName(), category.getCompletedCount());
+		for (int i = 0; i < categories.size(); i++) {
+			String name = categories.get(i).getCategoryName();
+			if (name.toLowerCase().equals(category.getCategoryName().toLowerCase())) {
+				throw new IllegalArgumentException("Invalid name.");
+			}
+		}
+		if (category.getCategoryName().toLowerCase().equals(ActiveTicketList.ACTIVE_TASKS_NAME.toLowerCase())) {
+			throw new IllegalArgumentException("Invalid name.");
+		}
+		categories.add(category1);
+		setCurrentCategory(category.getCategoryName());
+		isChanged = true;
 	}
 
 	/**
@@ -101,13 +125,29 @@ public class Group {
 	 * @return Category names in string array
 	 */
 	public String[] getCategoriesNames() {
-		return null;
+		String[] categoryNames = new String[categories.size() + 1];
+		categoryNames[0] = "Active Tickets";
+		for (int i = 1; i < categories.size() + 1; i++) {
+			categoryNames[i] = categories.get(i - 1).getCategoryName();
+		}
+		return categoryNames;
 	}
 
 	/**
 	 * Gets the activeTicketList
 	 */
 	private void getActiveTicketList() {
+		activeTicketList.clearTickets();
+
+		for (int i = 0; i < categories.size(); i++) {
+			Category category = categories.get(i);
+			for (int j = 0; j < category.getTickets().size(); j++) {
+				Ticket ticket = category.getTickets().get(j);
+				if (ticket.isActive()) {
+					activeTicketList.addTicket(ticket);
+				}
+			}
+		}
 
 	}
 
@@ -117,6 +157,22 @@ public class Group {
 	 * @param categoryName string value of the Category name to set
 	 */
 	public void setCurrentCategory(String categoryName) {
+
+		boolean categoryFound = false;
+		for (int i = 0; i < categories.size(); i++) {
+			if (categories.get(i).getCategoryName().equals(categoryName)) {
+				currentCategory = categories.get(i);
+				categoryFound = true;
+				break;
+			}
+
+		}
+
+		if (!categoryFound) {
+			getActiveTicketList();
+			currentCategory = activeTicketList;
+
+		}
 
 	}
 
@@ -136,16 +192,37 @@ public class Group {
 	 * @param categoryName gets the string name of the currentCategory being edited
 	 */
 	public void editCategory(String categoryName) {
-
+		if (ActiveTicketList.ACTIVE_TASKS_NAME.equals(currentCategory.getCategoryName())) {
+			throw new IllegalArgumentException("The Active Tickets list may not be edited.");
+		}
+		if (ActiveTicketList.ACTIVE_TASKS_NAME.equals(categoryName)) {
+			throw new IllegalArgumentException("Invalid name.");
+		}
+		
+		for (int i = 0; i < categories.size(); i++) {
+			if (categoryName.equalsIgnoreCase(categories.get(i).getCategoryName())) {
+				throw new IllegalArgumentException("Invalid name.");
+			}
+		}
+		currentCategory.setCategoryName(categoryName);
+		isChanged = true;
 	}
 
 	/**
 	 * method removes the category selected
 	 */
 	public void removeCategory() {
-
+		if (ActiveTicketList.ACTIVE_TASKS_NAME.equals(currentCategory.getCategoryName())) {
+			throw new IllegalArgumentException("The Active Tickets list may not be edited.");
+		}
+		for (int i = 0; i < categories.size(); i++) {
+			if (currentCategory.getCategoryName().equals(categories.get(i).getCategoryName())) {
+				categories.remove(i);
+				break;
+			}
+		}
 		currentCategory = activeTicketList;
-
+		isChanged = true;
 	}
 
 	/**
@@ -154,7 +231,11 @@ public class Group {
 	 * @param t Ticket received that is being added
 	 */
 	public void addTicket(Ticket t) {
-
+		if (currentCategory instanceof Category) {
+			currentCategory.addTicket(t);
+			getActiveTicketList();
+			isChanged = true;
+		}
 	}
 
 	/**

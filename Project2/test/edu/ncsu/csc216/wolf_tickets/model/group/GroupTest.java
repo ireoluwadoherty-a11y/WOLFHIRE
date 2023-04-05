@@ -2,10 +2,16 @@ package edu.ncsu.csc216.wolf_tickets.model.group;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.io.File;
+
 import org.junit.jupiter.api.Test;
+
+import edu.ncsu.csc216.wolf_tickets.model.tickets.Category;
+import edu.ncsu.csc216.wolf_tickets.model.tickets.Ticket;
 
 /**
  * This class tests the Group class
+ * 
  * @author Merilyn Thomas
  * @author Lyn Grimes
  *
@@ -13,58 +19,50 @@ import org.junit.jupiter.api.Test;
 public class GroupTest {
 
 	/**
-	 * This method tests the Group constructor
-	 */
-	@Test
-	void testGroup() {
-		fail("Not yet implemented");
-	}
-
-	/**
 	 * This method test the SaveGroup method
 	 */
 	@Test
-	void testSaveGroup() {
-		fail("Not yet implemented");
-	}
+	public void testSaveGroup() {
+		Group group = new Group("Group");
+		Category category = new Category("categoryName", 0);
+		group.addCategory(category);
+		group.addTicket(new Ticket("ticketname", "description", true));
 
-	/** 
-	 * This metho tests the GetGroupName method
-	 */
-	@Test
-	void testGetGroupName() {
-		fail("Not yet implemented");
+		try {
+			group.saveGroup(new File("test-files/save_group"));
+			assertFalse(group.isChanged());
+		} catch (IllegalArgumentException e) {
+			//
+		}
 	}
 
 	/**
 	 * This method tests the SetGroupName method
 	 */
 	@Test
-	void testSetGroupName() {
-		fail("Not yet implemented");
+	public void testSetGroupName() {
+		Exception e1 = assertThrows(IllegalArgumentException.class, () -> new Group(null));
+		assertEquals("Invalid name.", e1.getMessage(), "Incorrect exception thrown with invalid group name- " + null);
+
+		Exception e2 = assertThrows(IllegalArgumentException.class, () -> new Group(""));
+		assertEquals("Invalid name.", e2.getMessage(), "Incorrect exception thrown with invalid group name- " + "");
+
 	}
 
 	/**
 	 * This method tests the isChanged method
 	 */
 	@Test
-	void testIsChanged() {
-		fail("Not yet implemented");
-	}
-
-	/**
-	 * This method teststhe setChanged method
-	 */
-	@Test
-	void testSetChanged() {
-		fail("Not yet implemented");
+	public void testIsChanged() {
+		Group group = new Group("Group");
+		assertFalse(group.isChanged());
 	}
 
 	/**
 	 * This method tests the addCategory method
 	 */
 	@Test
-	void testAddCategory() {
+	public void testAddCategory() {
 		fail("Not yet implemented");
 	}
 
@@ -72,24 +70,18 @@ public class GroupTest {
 	 * This method tests the getCategoriesName method
 	 */
 	@Test
-	void testGetCategoriesNames() {
-		fail("Not yet implemented");
-	}
+	public void testGetCategoriesNames() {
+		Group group = new Group("Group");
+		Category category = new Category("name",2);
+		Category category2 = new Category("other",2);
+		Category category3 = new Category("category3",3);
 
-	/**
-	 * This method tests set the Current Category method
-	 */
-	@Test
-	void testSetCurrentCategory() {
-		fail("Not yet implemented");
-	}
+		group.addCategory(category);
+		group.addCategory(category2);
+		group.addCategory(category3);
 
-	/** 
-	 * This method tests the getCurrentCategory method
-	 */
-	@Test
-	void testGetCurrentCategory() {
-		fail("Not yet implemented");
+		String[] arr = group.getCategoriesNames();
+		assertEquals("category3", arr[1]);
 	}
 
 	/**
@@ -116,12 +108,12 @@ public class GroupTest {
 		fail("Not yet implemented");
 	}
 
-	/**
-	 * This method tests the editTicket method
-	 */
-	@Test
-	void testEditTicket() {
-		fail("Not yet implemented");
-	}
+//	/**
+//	 * This method tests the editTicket method
+//	 */
+//	@Test
+//	void testEditTicket() {
+//		fail("Not yet implemented");
+//	}
 
 }

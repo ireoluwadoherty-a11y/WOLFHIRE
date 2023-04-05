@@ -101,7 +101,7 @@ public class TicketTest {
 	@Test
 	public void testToString() {
 		Ticket ticket = new Ticket(TICKET_NAME, TICKET_DESCRIPTION, STATUS);
-		String activeLine = "*" + TICKET_NAME + "," + "active" + "\n";
+		String activeLine = "* " + TICKET_NAME + "," + "active" + "\n";
 		String description = TICKET_DESCRIPTION + "\n";
 		String str = activeLine + description + "\n";
 		assertEquals(str, ticket.toString());
@@ -113,7 +113,7 @@ public class TicketTest {
 	@Test
 	public void testToString1() {
 		Ticket ticket = new Ticket(TICKET_NAME, TICKET_DESCRIPTION, STATUS1);
-		String activeLine = "*" + TICKET_NAME + "\n";
+		String activeLine = "* " + TICKET_NAME + "\n";
 		String description = TICKET_DESCRIPTION + "\n";
 		String str = activeLine + description + "\n";
 		assertEquals(str, ticket.toString());
