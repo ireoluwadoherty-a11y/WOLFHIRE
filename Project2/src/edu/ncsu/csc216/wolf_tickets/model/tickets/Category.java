@@ -29,7 +29,11 @@ public class Category extends AbstractCategory implements Comparable<Category> {
 	 */
 	@Override
 	public String[][] getTicketsAsArray() {
-		return null;
+		String[][] ticketsArray = new String[super.getTickets().size()][1];
+		for (int i = 0; i < super.getTickets().size(); i++) {
+			ticketsArray[i][0] = super.getTickets().get(i).getTicketName();
+		}
+		return ticketsArray;
 	}
 
 	/**
@@ -39,7 +43,7 @@ public class Category extends AbstractCategory implements Comparable<Category> {
 	 */
 	@Override
 	public int compareTo(Category o) {
-		return 0;
+		return super.getCategoryName().toLowerCase().compareTo(o.getCategoryName().toLowerCase());
 	}
 
 }

@@ -3,6 +3,8 @@
  */
 package edu.ncsu.csc216.wolf_tickets.model.tickets;
 
+import edu.ncsu.csc216.wolf_tickets.model.util.SwapList;
+
 /**
  * @author Merilyn Thomas
  * @author Lyn Grimes
@@ -18,6 +20,7 @@ public class ActiveTicketList extends AbstractCategory {
 	 */
 	public ActiveTicketList() {
 		super(ACTIVE_TASKS_NAME, 0);
+		tickets = new SwapList<Ticket>();
 	}
 
 	/**
@@ -27,7 +30,13 @@ public class ActiveTicketList extends AbstractCategory {
 	 */
 	@Override
 	public void addTicket(Ticket t) {
-
+		if (t == null) {
+			throw new NullPointerException("Cannot add null element.");
+		} else if (t.isActive()) {
+			tickets.add(t);
+		} else if (!t.isActive()) {
+			throw new IllegalArgumentException("Cannot add ticket to Active Tickets.");
+		}
 	}
 
 	/**
@@ -37,7 +46,16 @@ public class ActiveTicketList extends AbstractCategory {
 	 */
 	@Override
 	public void setCategoryName(String categoryName) {
-		this.categoryName = ACTIVE_TASKS_NAME;
+
+		if (categoryName == null || "".equals(categoryName)) {
+			throw new IllegalArgumentException("Invalid name.");
+
+		}
+		if (categoryName.equals(ACTIVE_TASKS_NAME)) {
+			super.setCategoryName(categoryName);
+		} else {
+			throw new IllegalArgumentException("The Active Tickets list may not be edited.");
+		}
 	}
 
 	/**
@@ -49,14 +67,22 @@ public class ActiveTicketList extends AbstractCategory {
 	 */
 	@Override
 	public String[][] getTicketsAsArray() {
-		return null;
+		String[][] ticketsArray = new String[super.getTickets().size()][2];
+		for (int i = 0; i < super.getTickets().size(); i++) {
+			ticketsArray[i][0] = super.getTickets().get(i).getCategoryName();
+			ticketsArray[i][1] = super.getTickets().get(i).getTicketName();
+			
+		}
+		return ticketsArray;
 	}
 
 	/**
 	 * Clears the ActiveTicketList of all tickets
 	 */
 	public void clearTickets() {
-
+		for(int i = super.getTickets().size() - 1; i>= 0; i--) {
+			super.removeTicket(i);
+		}
 	}
 
 }

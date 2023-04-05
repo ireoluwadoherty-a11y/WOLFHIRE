@@ -9,7 +9,7 @@ package edu.ncsu.csc216.wolf_tickets.model.util;
  *
  */
 public class SortedList<E extends Comparable<E>> implements ISortedList<E> {
-	/** The size of the list */
+	/** The size of the list, number of elements in the linkedList */
 	private int size;
 	/**
 	 * Stores the first ListNode that holds the first element in the list and
@@ -99,6 +99,8 @@ public class SortedList<E extends Comparable<E>> implements ISortedList<E> {
 	 * This method checks the current index
 	 * 
 	 * @param idx index input of the index currently being checked
+	 * @throws IndexOutOfBoundsException if the idx is out of bounds for the list
+	 * 
 	 */
 	private void checkIndex(int idx) {
 		if (idx < 0 || idx >= size()) {

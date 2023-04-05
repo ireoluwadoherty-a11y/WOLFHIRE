@@ -11,93 +11,112 @@ import org.junit.jupiter.api.Test;
  *
  */
 public class TicketTest {
-
+	/** TICKET_NAME string constant */
+	private static final String TICKET_NAME = "ticket_name";
+	/** TICKET_DESCRIPTION string constant */
+	private static final String TICKET_DESCRIPTION = "description";
+	/** Active_Status_True */
+	private static final boolean STATUS = true;
+	/** Active_Status_False */
+	private static final boolean STATUS1 = false;
+	
 	/**
 	 * This method tests the Ticket method
 	 */
 	@Test
-	void testTicket() {
-		fail("Not yet implemented");
+	public void testTicket() {
+		Ticket ticket = new Ticket(TICKET_NAME, TICKET_DESCRIPTION, STATUS);
+		assertAll("Ticket",
+				() -> assertEquals(TICKET_NAME, ticket.getTicketName(), "incorrect ticket name."),
+				() -> assertEquals(TICKET_DESCRIPTION, ticket.getTicketDescription(), "incorrect ticket description"),
+				() -> assertEquals(STATUS, ticket.isActive(), "incorrect active status"));
 	}
-
-	/**
-	 * This method tests the getTicketName method
-	 */
-	@Test
-	void testGetTicketName() {
-		fail("Not yet implemented");
-	}
-
+	
 	/**
 	 * This method tests the setTicketName method
 	 */
 	@Test
-	void testSetTicketName() {
-		fail("Not yet implemented");
+	public void testSetTicketNameInvalid() {
+		Exception e1 = assertThrows(IllegalArgumentException.class,
+				() -> new Ticket(null, TICKET_DESCRIPTION, STATUS));
+		assertEquals("Incomplete ticket information.", e1.getMessage(), "Incorrect exception thrown with invalid ticket name- " + null);
+		
+		Exception e2 = assertThrows(IllegalArgumentException.class,
+				() -> new Ticket("", TICKET_DESCRIPTION, STATUS));
+		assertEquals("Incomplete ticket information.", e2.getMessage(), "Incorrect exception thrown with invalid ticket name- " + "");
+	
+	
 	}
 
-	/**
-	 * This method tests the getTicketDescription method
-	 */
-	@Test
-	void testGetTicketDescription() {
-		fail("Not yet implemented");
-	}
 
 	/**
 	 * This method tests the setTicketDescription method
 	 */
 	@Test
-	void testSetTicketDescription() {
-		fail("Not yet implemented");
+	public void testSetTicketDescriptionInvalid() {
+		Exception e1 = assertThrows(IllegalArgumentException.class,
+				() -> new Ticket(TICKET_NAME, null, STATUS));
+		assertEquals("Incomplete ticket information.", e1.getMessage(), "Incorrect exception thrown with invalid ticket description- " + null);
+
 	}
 
 	/**
 	 * This method tests the isActive method
 	 */
 	@Test
-	void testIsActive() {
-		fail("Not yet implemented");
+	public void testIsActive() {
+		Ticket ticket = new Ticket(TICKET_NAME, TICKET_DESCRIPTION, STATUS);
+		assertTrue(ticket.isActive());
 	}
 
-	/**
-	 * This method tests the setActive method
-	 */
-	@Test
-	void testSetActive() {
-		fail("Not yet implemented");
-	}
+	
 
-	/**
-	 * This method tests the getCategory method
-	 */
-	@Test
-	void testGetCategoryName() {
-		fail("Not yet implemented");
-	}
+//	/**
+//	 * This method tests the getCategory method
+//	 */
+//	@Test
+//	void testGetCategoryName() {
+//		fail("Not yet implemented");
+//	}
 
-	/**
-	 * This method tests the addCategory method
-	 */
-	@Test
-	void testAddCategory() {
-		fail("Not yet implemented");
-	}
+//	/**
+//	 * This method tests the addCategory method
+//	 */
+//	@Test
+//	public void testAddCategory() {
+//
+//	}
 
-	/**
-	 * This method tests the completeTicket method
-	 */
-	@Test
-	void testCompleteTicket() {
-		fail("Not yet implemented");
-	}
+//	/**
+//	 * This method tests the completeTicket method
+//	 */
+//	@Test
+//	void testCompleteTicket() {
+//		fail("Not yet implemented");
+//	}
 
 	/**
 	 * This method tests the toString method
 	 */
 	@Test
-	void testToString() {
-		fail("Not yet implemented");
+	public void testToString() {
+		Ticket ticket = new Ticket(TICKET_NAME, TICKET_DESCRIPTION, STATUS);
+		String activeLine = "*" + TICKET_NAME + "," + "active" + "\n";
+		String description = TICKET_DESCRIPTION + "\n";
+		String str = activeLine + description + "\n";
+		assertEquals(str, ticket.toString());
+	}
+	
+	/**
+	 * This method tests the toString method
+	 */
+	@Test
+	public void testToString1() {
+		Ticket ticket = new Ticket(TICKET_NAME, TICKET_DESCRIPTION, STATUS1);
+		String activeLine = "*" + TICKET_NAME + "\n";
+		String description = TICKET_DESCRIPTION + "\n";
+		String str = activeLine + description + "\n";
+		assertEquals(str, ticket.toString());
 	}
 
 }

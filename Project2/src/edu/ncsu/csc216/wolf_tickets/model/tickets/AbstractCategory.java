@@ -27,7 +27,12 @@ public abstract class AbstractCategory {
 	 * @param completedCount amount of Completed Tickets coming in 
 	 */
 	public AbstractCategory(String categoryName, int completedCount) {
-		
+		setCategoryName(categoryName);
+		if(completedCount < 0) {
+			throw new IllegalArgumentException("Invalid completed count.");
+		}
+		this.completedCount = completedCount;
+		tickets = new SwapList<Ticket>();
 	}
 
 	/**
@@ -43,6 +48,9 @@ public abstract class AbstractCategory {
 	 * @param categoryName the categoryName to set
 	 */
 	public void setCategoryName(String categoryName) {
+		if(categoryName == null || "".equals(categoryName)) {
+			throw new IllegalArgumentException("Invalid name.");
+		}
 		this.categoryName = categoryName;
 	}
 	
@@ -51,7 +59,7 @@ public abstract class AbstractCategory {
 	 * @return the tickets
 	 */
 	public ISwapList<Ticket> getTickets() {
-		return tickets;
+		return this.tickets;
 	}
 
 	/**
@@ -69,7 +77,7 @@ public abstract class AbstractCategory {
 	 * @param t Ticket to be added
 	 */
 	public void addTicket(Ticket t) {
-		
+		tickets.add(t);
 	}
 	
 	/**
@@ -80,7 +88,11 @@ public abstract class AbstractCategory {
 	 * @return the ticket that is removed
 	 */
 	public Ticket removeTicket(int idx) {
-		return null;
+		if(idx < 0 || idx>= tickets.size()) {
+			throw new IndexOutOfBoundsException("Invalid index.");
+		}
+		Ticket ticket = (Ticket) tickets.remove(idx);
+		return ticket;
 	}
 	
 	/**
@@ -91,7 +103,10 @@ public abstract class AbstractCategory {
 	 * @return the ticket that is gotten
 	 */
 	public Ticket getTicket(int idx) {
-		return null;
+		if (idx < 0 || idx >= tickets.size()) {
+			throw new IndexOutOfBoundsException("Invalid index.");
+		}
+		return tickets.get(idx);
 	}
 	
 	/**
@@ -100,7 +115,10 @@ public abstract class AbstractCategory {
 	 * @param t ticket to be removed
 	 */
 	public void completeTicket(Ticket t) {
-
+		for(int i = 0; i < tickets.size(); i++) {
+			tickets.remove(i);
+			completedCount ++;
+		}
 	}
 	
 	/**
@@ -109,16 +127,4 @@ public abstract class AbstractCategory {
 	 * @return a 2d array of the tickets
 	 */
 	public abstract String[][] getTicketsAsArray();
-	
-	
-	
-	
-	
-	
-	
-
-	
-	
-	
-
 }

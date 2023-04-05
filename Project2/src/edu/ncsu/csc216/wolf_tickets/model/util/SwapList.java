@@ -9,12 +9,12 @@ package edu.ncsu.csc216.wolf_tickets.model.util;
  *
  */
 public class SwapList<E> implements ISwapList<E> {
-	/* Constant value initializing the size of list */
+	/** Constant value initializing the size of list */
 	private static final int INITIAL_CAPACITY = 10;
-	/* The size of the list */
-	private int size;
-	/* Array of E list object */
+	/** Array of E list object */
 	private E[] list;
+	/** The size of the list */
+	private int size;
 
 	/**
 	 * SwapList constructor, sets size to zero and creates a new list of object.
@@ -80,8 +80,26 @@ public class SwapList<E> implements ISwapList<E> {
 	 */
 	@Override
 	public E remove(int idx) {
-		return null;
-	}
+		checkIndex(idx);
+		if (size < 1) {
+			throw new IndexOutOfBoundsException("Invalid index.");
+		}
+		E removedElement = null;
+       for (int i = 0; i < size; i++) { 
+            if (idx == i) {
+                removedElement = list[i];
+                list[i] = null;
+             
+                for (int j = idx; j < size; j++) {
+                	E temp = list[j + 1];
+                    list[j] = temp; //pushes elements in front of the element being removed back one index
+                }
+                checkCapacity(size - 1);
+                break;
+            }
+        }
+        return removedElement;
+    }
 
 	/**
 	 * This method checks the index
@@ -111,10 +129,10 @@ public class SwapList<E> implements ISwapList<E> {
 			// leaves list alone if element already at front
 			return;
 		}
-		E element = list[idx];
+		E temp = list[idx];
 
 		list[idx] = list[idx - 1]; // pushes element at index before idx to position at idx
-		list[idx - 1] = element;
+		list[idx - 1] = temp;
 	}
 
 	/**
@@ -126,7 +144,20 @@ public class SwapList<E> implements ISwapList<E> {
 	 */
 	@Override
 	public void moveDown(int idx) {
+		checkIndex(idx);
+		// iterate through list
+		for (int i = 0; i < list.length; i++) {
+			if (i == idx) {
+				if (list[idx + 1] == null) { // leaves list alone if element already at back
+					return;
+				}
+				E temp = list[idx];
 
+				list[idx] = list[i + 1]; // pushes element at index after idx to position at idx
+				list[idx + 1] = temp;
+
+			}
+		}
 	}
 
 	/**
@@ -138,7 +169,16 @@ public class SwapList<E> implements ISwapList<E> {
 	 */
 	@Override
 	public void moveToFront(int idx) {
-
+		checkIndex(idx);
+		if (idx == 0) {
+			// leaves list alone if element already at front
+			return;
+		}
+		E temp = list[idx];
+		for (int j = idx; j > 0; j--) {
+			list[j] = list[j - 1];
+		}
+		list[0] = temp;
 	}
 
 	/**
@@ -150,7 +190,22 @@ public class SwapList<E> implements ISwapList<E> {
 	 */
 	@Override
 	public void moveToBack(int idx) {
+		checkIndex(idx);
+		for (int i = 0; i < list.length; i++) {
+			if (i == idx) {
+				if (list[idx + 1] == null) { // leaves list alone if element already at front
+					return;
+				}
 
+				E temp = list[idx];
+
+				for (int j = idx; j <= size; j++) {
+					list[j] = list[j + 1];
+				}
+
+				list[size - 1] = temp;
+			}
+		}
 	}
 
 	/**
@@ -162,7 +217,8 @@ public class SwapList<E> implements ISwapList<E> {
 	 */
 	@Override
 	public E get(int idx) {
-		return null;
+		checkIndex(idx);
+		return list[idx];
 	}
 
 	/**
@@ -172,7 +228,7 @@ public class SwapList<E> implements ISwapList<E> {
 	 */
 	@Override
 	public int size() {
-		return 0;
+		return size;
 	}
 
 }

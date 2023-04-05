@@ -18,7 +18,7 @@ public class Ticket {
 	/** Checking if Ticket is Active */
 	private boolean active;
 	/** Categories Object */
-	SwapList<Category> categories;
+	SwapList<AbstractCategory> categories;
 
 	/**
 	 * Ticket Constructor
@@ -28,7 +28,10 @@ public class Ticket {
 	 * @param active        Ticket Status
 	 */
 	public Ticket(String ticketName, String ticketDetails, boolean active) {
-
+		setTicketName(ticketName);
+		setTicketDescription(ticketDetails);
+		setActive(active);
+		categories = new SwapList<AbstractCategory>();
 	}
 
 	/**
@@ -46,6 +49,9 @@ public class Ticket {
 	 * @param ticketName the ticketName to set
 	 */
 	public void setTicketName(String ticketName) {
+		if("".equals(ticketName) || ticketName == null) {
+			throw new IllegalArgumentException("Incomplete ticket information.");
+		}
 		this.ticketName = ticketName;
 	}
 
@@ -64,6 +70,9 @@ public class Ticket {
 	 * @param ticketDescription the ticketDescription to set
 	 */
 	public void setTicketDescription(String ticketDescription) {
+		if(ticketDescription == null) {
+			throw new IllegalArgumentException("Incomplete ticket information.");
+		}
 		this.ticketDescription = ticketDescription;
 	}
 
@@ -101,7 +110,9 @@ public class Ticket {
 	 * @param category input category being checked for registory
 	 */
 	public void addCategory(AbstractCategory category) {
-
+		if(category == null) {
+			throw new IllegalArgumentException("Incomplete ticket information.");
+		}
 	}
 
 	/**
@@ -109,7 +120,7 @@ public class Ticket {
 	 * current Ticket instance via the Category.completeTicket(Ticket) method.
 	 */
 	public void completeTicket() {
-
+		
 	}
 
 	/**
@@ -119,7 +130,15 @@ public class Ticket {
 	 * @return string representation of Ticket
 	 */
 	public String toString() {
-		return "";
+		String activeLine;
+		if(isActive()) {
+			activeLine  = "*" + getTicketName() + "," + "active" + "\n";
+		} else {
+			activeLine = "*" + getTicketName() + "\n";
+		}
+		String description = getTicketDescription() + "\n";
+		String str = activeLine + description + "\n";
+		return str; 
 	}
 
 }
