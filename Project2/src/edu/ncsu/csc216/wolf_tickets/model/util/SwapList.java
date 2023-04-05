@@ -4,9 +4,14 @@
 package edu.ncsu.csc216.wolf_tickets.model.util;
 
 /**
+ * Array based list that allows the order of the objects within to be changed.
+ * Objects can be swapped with the object that comes immediately before them,
+ * immediately after them, the front object, or the back object.
+ * 
  * @author Merilyn Thomas
  * @author Lyn Grimes
  *
+ * @param <E> a generic type parameter
  */
 public class SwapList<E> implements ISwapList<E> {
 	/** Constant value initializing the size of list */

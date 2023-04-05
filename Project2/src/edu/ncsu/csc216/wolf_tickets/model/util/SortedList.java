@@ -4,13 +4,18 @@
 package edu.ncsu.csc216.wolf_tickets.model.util;
 
 /**
+ * This is a node based list that keeps its objects in sorted order based on the
+ * comparable interface.
+ * 
  * @author Merilyn Thomas
  * @author Lyn Grimes
  *
+ * @param <E> a generic type parameter
  */
 public class SortedList<E extends Comparable<E>> implements ISortedList<E> {
 	/** The size of the list, number of elements in the linkedList */
 	private int size;
+
 	/**
 	 * Stores the first ListNode that holds the first element in the list and
 	 * reference to the next ListNode

@@ -8,7 +8,7 @@ import org.junit.jupiter.api.Test;
  * This class tests the SwapList class
  * 
  * @author Merilyn Thomas
- * @Lyn Grimes
+ * @author Lyn Grimes
  */
 public class SwapListTest {
 

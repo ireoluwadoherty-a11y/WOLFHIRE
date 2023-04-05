@@ -4,6 +4,9 @@
 package edu.ncsu.csc216.wolf_tickets.model.tickets;
 
 /**
+ * Manages the data within each category. Categories contains an ISwapList of
+ * Tickets which can be returned as a 2d array
+ * 
  * @author Merilyn Thomas
  * @author Lyn Grimes
  *
@@ -14,7 +17,7 @@ public class Category extends AbstractCategory implements Comparable<Category> {
 	 * Category Constructor with given name and index of the ticket
 	 * 
 	 * @param categoryName name of category
-	 * @param i            index of the Ticket
+	 * @param i            number of tickets
 	 */
 	public Category(String categoryName, int i) {
 		super(categoryName, i);

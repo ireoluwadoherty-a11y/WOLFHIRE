@@ -12,6 +12,9 @@ import edu.ncsu.csc216.wolf_tickets.model.tickets.Ticket;
 import edu.ncsu.csc216.wolf_tickets.model.util.SortedList;
 
 /**
+ * Manages the data of a group object. Allows modification of a group's
+ * parameters, as well as the categories and tickets within a group
+ * 
  * @author Merilyn Thomas
  * @author Lyn Grimes
  *
@@ -27,9 +30,11 @@ public class Group {
 	private AbstractCategory currentCategory;
 	/** categories in sortedList object */
 	private SortedList<Category> categories;
-	
+
 	/**
 	 * Group constructor
+	 * 
+	 * @param groupName name of the group
 	 */
 	public Group(String groupName) {
 		setGroupName(groupName);
@@ -46,6 +51,8 @@ public class Group {
 
 	/**
 	 * This method get the name of the group
+	 * 
+	 * @return name of the group
 	 */
 	public String getGroupName() {
 		return groupName;
@@ -61,7 +68,7 @@ public class Group {
 	}
 
 	/**
-	 * Checked if group is changed
+	 * Checks if group is changed
 	 * 
 	 * @return false if group is Changed
 	 */
@@ -70,7 +77,9 @@ public class Group {
 	}
 
 	/**
+	 * Sets changed variable to inputed value
 	 * 
+	 * @param changed true if group has been changed, false otherwise
 	 */
 	public void setChanged(boolean changed) {
 
@@ -96,7 +105,7 @@ public class Group {
 	}
 
 	/**
-	 * 
+	 * Gets the activeTicketList
 	 */
 	private void getActiveTicketList() {
 
@@ -136,7 +145,7 @@ public class Group {
 	public void removeCategory() {
 
 		currentCategory = activeTicketList;
-		
+
 	}
 
 	/**
