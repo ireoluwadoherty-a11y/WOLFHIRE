@@ -54,7 +54,7 @@ public class Ticket {
 	 * @param ticketName the ticketName to set
 	 */
 	public void setTicketName(String ticketName) {
-		if("".equals(ticketName) || ticketName == null) {
+		if ("".equals(ticketName) || ticketName == null) {
 			throw new IllegalArgumentException("Incomplete ticket information.");
 		}
 		this.ticketName = ticketName;
@@ -75,7 +75,7 @@ public class Ticket {
 	 * @param ticketDescription the ticketDescription to set
 	 */
 	public void setTicketDescription(String ticketDescription) {
-		if(ticketDescription == null) {
+		if (ticketDescription == null) {
 			throw new IllegalArgumentException("Incomplete ticket information.");
 		}
 		this.ticketDescription = ticketDescription;
@@ -100,24 +100,41 @@ public class Ticket {
 	}
 
 	/**
-	 * This method get the name of Category
+	 * This method get the name of Category. Returns an empty String if categories
+	 * is null, empty, or the name of the first category is empty
 	 * 
-	 * @return the name of Category
+	 * @return the name of Category or an empty String if categories is null, empty,
+	 *         or the name of the first category is empty
 	 */
 	public String getCategoryName() {
-		return "";
+		if (categories == null || categories.size() == 0 || "".equals(categories.get(0).getCategoryName())) {
+			return "";
+		}
+		return categories.get(0).getCategoryName();
 	}
 
 	/**
 	 * If the AbstractCategory is NOT already registered with the Ticket the
 	 * AbstractCategory is added to the end of the categories field.
 	 * 
-	 * @param category input category being checked for registory
+	 * @param category input category being checked for registry
 	 */
 	public void addCategory(AbstractCategory category) {
-		if(category == null) {
+		if (category == null) {
 			throw new IllegalArgumentException("Incomplete ticket information.");
 		}
+		
+		boolean categoryIsAlreadyRegistered = false;
+		for (int i = 0; i < categories.size(); i++) {
+			if (category == categories.get(i)) {
+				categoryIsAlreadyRegistered = true;
+			}
+		}
+		
+		if(!categoryIsAlreadyRegistered) {
+			categories.add(category);
+		}
+		
 	}
 
 	/**
@@ -125,7 +142,11 @@ public class Ticket {
 	 * current Ticket instance via the Category.completeTicket(Ticket) method.
 	 */
 	public void completeTicket() {
-		//
+		Ticket t = new Ticket(this.ticketName, this.ticketDescription, this.active);
+		for (int i = 0; i < categories.size(); i++) {
+			categories.get(i).completeTicket(t);
+		}
+		
 	}
 
 	/**
@@ -136,14 +157,14 @@ public class Ticket {
 	 */
 	public String toString() {
 		String activeLine;
-		if(isActive()) {
-			activeLine  = "* " + getTicketName() + "," + "active" + "\n";
+		if (isActive()) {
+			activeLine = "* " + getTicketName() + "," + "active" + "\n";
 		} else {
 			activeLine = "* " + getTicketName() + "\n";
 		}
 		String description = getTicketDescription() + "\n";
 		String str = activeLine + description + "\n";
-		return str; 
+		return str;
 	}
 
 }

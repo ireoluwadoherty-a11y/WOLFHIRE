@@ -1,8 +1,11 @@
 package edu.ncsu.csc216.wolf_tickets.model.tickets;
 
+import static org.junit.Assert.assertThrows;
 import static org.junit.jupiter.api.Assertions.*;
 
 import org.junit.jupiter.api.Test;
+
+import edu.ncsu.csc216.wolf_tickets.model.io.GroupReader;
 
 /**
  * This class tests the Ticket class
@@ -69,23 +72,24 @@ public class TicketTest {
 		assertTrue(ticket.isActive());
 	}
 
-	
 
-//	/**
-//	 * This method tests the getCategory method
-//	 */
-//	@Test
-//	void testGetCategoryName() {
-//		fail("Not yet implemented");
-//	}
-
-//	/**
-//	 * This method tests the addCategory method
-//	 */
-//	@Test
-//	public void testAddCategory() {
-//
-//	}
+	/**
+	 * This method tests the addCategory method
+	 */
+	@Test
+	public void testAddCategory() {
+		Ticket ticket = new Ticket(TICKET_NAME, TICKET_DESCRIPTION, STATUS);
+		assertThrows(IllegalArgumentException.class, () -> ticket.addCategory(null));
+		Category category = new Category("name", 0);
+		ticket.addCategory(category);
+		assertEquals(ticket.getCategoryName(), "name");
+		assertEquals(ticket.categories.size(), 1);
+		
+		//should not be able to add duplicate category
+		ticket.addCategory(category);
+		assertEquals(ticket.categories.size(), 1);
+		
+	}
 
 //	/**
 //	 * This method tests the completeTicket method
