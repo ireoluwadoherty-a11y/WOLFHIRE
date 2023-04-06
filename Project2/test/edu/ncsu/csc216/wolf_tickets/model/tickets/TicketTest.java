@@ -5,8 +5,6 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import org.junit.jupiter.api.Test;
 
-import edu.ncsu.csc216.wolf_tickets.model.io.GroupReader;
-
 /**
  * This class tests the Ticket class
  * @author Merilyn Thomas
