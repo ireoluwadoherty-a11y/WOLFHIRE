@@ -28,7 +28,7 @@ public class GroupReaderTest {
 		Group group = null;
 		try {
 			group = GroupReader.readGroupFile(f);
-		} catch (FileNotFoundException e) {
+		} catch (IllegalArgumentException e) {
 			fail("File should be valid");
 		}
 		assertEquals(group.getGroupName(), "CSC IT");
@@ -42,9 +42,9 @@ public class GroupReaderTest {
 	void testReadGroupFileInvalid() {
 		File f = new File("test-files/group3.txt");
 		File notFound = new File("test-files/fakeFile.txt");;
-		assertThrows(FileNotFoundException.class, () -> GroupReader.readGroupFile(f));
+		assertThrows(IllegalArgumentException.class, () -> GroupReader.readGroupFile(f));
 		
-		assertThrows(FileNotFoundException.class, () -> GroupReader.readGroupFile(notFound));
+		assertThrows(IllegalArgumentException.class, () -> GroupReader.readGroupFile(notFound));
 	}
 
 }

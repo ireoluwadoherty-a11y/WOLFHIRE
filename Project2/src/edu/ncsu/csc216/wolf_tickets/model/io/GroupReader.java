@@ -29,7 +29,7 @@ public class GroupReader {
 	 * @return group data in the file
 	 * @throws FileNotFoundException if file is not found
 	 */
-	public static Group readGroupFile(File groupFile) throws FileNotFoundException {
+	public static Group readGroupFile(File groupFile) {
 		Scanner fileReader = null;
 		Group group = null;
 		ISortedList<Category> categories = new SortedList<Category>();
@@ -38,7 +38,7 @@ public class GroupReader {
 		try {
 			fileReader = new Scanner(groupFile);
 		} catch (FileNotFoundException e) {
-			throw new FileNotFoundException("Unable to load file.");
+			throw new IllegalArgumentException("Unable to load file.");
 		}
 
 		String object = null;
@@ -71,7 +71,7 @@ public class GroupReader {
 		}
 		else {
 			fileReader.close();
-			throw new FileNotFoundException("Unable to load file.");
+			throw new IllegalArgumentException("Unable to load file.");
 		}
 		fileReader.close();
 		return group;
