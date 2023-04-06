@@ -4,7 +4,6 @@ import static org.junit.Assert.assertThrows;
 import static org.junit.jupiter.api.Assertions.*;
 
 import java.io.File;
-import java.io.FileNotFoundException;
 
 
 import org.junit.jupiter.api.Test;
@@ -41,7 +40,7 @@ public class GroupReaderTest {
 	@Test
 	void testReadGroupFileInvalid() {
 		File f = new File("test-files/group3.txt");
-		File notFound = new File("test-files/fakeFile.txt");;
+		File notFound = new File("test-files/fakeFile.txt");
 		assertThrows(IllegalArgumentException.class, () -> GroupReader.readGroupFile(f));
 		
 		assertThrows(IllegalArgumentException.class, () -> GroupReader.readGroupFile(notFound));

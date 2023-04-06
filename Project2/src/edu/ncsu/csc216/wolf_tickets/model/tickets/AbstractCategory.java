@@ -88,7 +88,7 @@ public abstract class AbstractCategory {
 	 * @return the ticket that is removed
 	 */
 	public Ticket removeTicket(int idx) {
-		if(idx < 0 || idx>= tickets.size()) {
+		if(idx < 0 || idx >= tickets.size()) {
 			throw new IndexOutOfBoundsException("Invalid index.");
 		}
 		Ticket ticket = (Ticket) tickets.remove(idx);
@@ -117,7 +117,7 @@ public abstract class AbstractCategory {
 	public void completeTicket(Ticket t) {
 		for(int i = 0; i < tickets.size(); i++) {
 			tickets.remove(i);
-			completedCount ++;
+			completedCount++;
 		}
 	}
 	

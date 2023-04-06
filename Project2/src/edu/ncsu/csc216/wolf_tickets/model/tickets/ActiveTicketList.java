@@ -84,7 +84,7 @@ public class ActiveTicketList extends AbstractCategory {
 	 * Clears the ActiveTicketList of all tickets
 	 */
 	public void clearTickets() {
-		for(int i = super.getTickets().size() - 1; i>= 0; i--) {
+		for(int i = super.getTickets().size() - 1; i >= 0; i--) {
 			super.removeTicket(i);
 		}
 	}

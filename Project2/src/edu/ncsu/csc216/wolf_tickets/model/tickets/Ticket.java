@@ -125,7 +125,7 @@ public class Ticket {
 	 * current Ticket instance via the Category.completeTicket(Ticket) method.
 	 */
 	public void completeTicket() {
-		
+		//
 	}
 
 	/**

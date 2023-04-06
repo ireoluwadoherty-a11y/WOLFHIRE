@@ -91,11 +91,9 @@ public class Group {
 	 * @param changed true if group has been changed, false otherwise
 	 */
 	public void setChanged(boolean changed) {
-		if (isChanged()) {
-			changed = true;
-		} else {
-			changed = false;
-		}
+		if (changed) {
+			isChanged();
+		} 
 	}
 
 	/**
