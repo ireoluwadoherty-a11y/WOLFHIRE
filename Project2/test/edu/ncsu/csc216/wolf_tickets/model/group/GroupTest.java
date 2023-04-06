@@ -108,12 +108,29 @@ public class GroupTest {
 		fail("Not yet implemented");
 	}
 
-//	/**
-//	 * This method tests the editTicket method
-//	 */
-//	@Test
-//	void testEditTicket() {
-//		fail("Not yet implemented");
-//	}
+	/**
+	 * This method tests the editTicket method
+	 */
+	@Test
+	void testEditTicket() {
+		Group group = new Group("Group");
+		Category category = new Category("name",2);
+		Ticket t = new Ticket("name", "desc", false);
+		group.addCategory(category);
+		group.setCurrentCategory("name");
+		group.addTicket(t);
+		group.editTicket(0, "different name", "different desc", true);
+		
+		assertTrue(group.isChanged());
+		
+		Ticket t2 = group.getCurrentCategory().getTicket(0);
+		
+		assertEquals("different name", t2.getTicketName());
+		assertEquals("different desc", t2.getTicketDescription());
+		assertEquals(true, t2.isActive());
+		
+		//the active ticket list could also be checked
+		
+	}
 
 }

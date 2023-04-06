@@ -198,7 +198,7 @@ public class Group {
 		if (ActiveTicketList.ACTIVE_TASKS_NAME.equals(categoryName)) {
 			throw new IllegalArgumentException("Invalid name.");
 		}
-		
+
 		for (int i = 0; i < categories.size(); i++) {
 			if (categoryName.equalsIgnoreCase(categories.get(i).getCategoryName())) {
 				throw new IllegalArgumentException("Invalid name.");
@@ -247,7 +247,16 @@ public class Group {
 	 * @param active            sees if the ticket being edited is active
 	 */
 	public void editTicket(int idx, String ticketName, String ticketDescription, boolean active) {
-		getActiveTicketList();
+		if (currentCategory instanceof Category) {
+			currentCategory.getTicket(idx).setTicketName(ticketName);
+			currentCategory.getTicket(idx).setTicketDescription(ticketDescription);
+			currentCategory.getTicket(idx).setActive(active);
+			if (currentCategory.getTicket(idx).isActive()) {
+				getActiveTicketList();
+			}
+			isChanged = true;
+		}
+
 	}
 
 }
