@@ -6,6 +6,7 @@ import java.io.File;
 
 import org.junit.jupiter.api.Test;
 
+import edu.ncsu.csc216.wolf_tickets.model.tickets.ActiveTicketList;
 import edu.ncsu.csc216.wolf_tickets.model.tickets.Category;
 import edu.ncsu.csc216.wolf_tickets.model.tickets.Ticket;
 
@@ -58,13 +59,24 @@ public class GroupTest {
 		assertTrue(group.isChanged());
 	}
 
-//	/**
-//	 * This method tests the addCategory method
-//	 */
-//	@Test
-//	public void testAddCategory() {
-//		fail("Not yet implemented");
-//	}
+	/**
+	 * This method tests the addCategory method
+	 */
+	@Test
+	public void testAddCategory() {
+		
+
+		Group group2 = new Group("Group");
+		Category category1 = new Category("name", 2);
+		Category category2 = new Category("name", 2);
+
+		group2.addCategory(category1);
+
+		Exception e2 = assertThrows(IllegalArgumentException.class,
+				() -> group2.addCategory(category2));
+		assertEquals("Invalid name.", e2.getMessage(), "Incorrect exception thrown with invalid category name");
+
+	}
 
 	/**
 	 * This method tests the getCategoriesName method
@@ -84,29 +96,53 @@ public class GroupTest {
 		assertEquals("category3", arr[1]);
 	}
 
-//	/**
-//	 * This method tests the editCategory method
-//	 */
-//	@Test
-//	void testEditCategory() {
-//		fail("Not yet implemented");
-//	}
-//
-//	/**
-//	 * This method tests the removeCategory method
-//	 */
-//	@Test
-//	void testRemoveCategory() {
-//		fail("Not yet implemented");
-//	}
-//
-//	/**
-//	 * This method tests the addTicket method
-//	 */
-//	@Test
-//	void testAddTicket() {
-//		fail("Not yet implemented");
-//	}
+	/**
+	 * This method tests the editCategory method
+	 */
+	@Test
+	public void testEditCategory() {
+		Group group = new Group("Group");
+		
+		Exception e1 = assertThrows(IllegalArgumentException.class,
+				() -> group.editCategory(ActiveTicketList.ACTIVE_TASKS_NAME));
+		assertEquals("The Active Tickets list may not be edited.", e1.getMessage(),
+				"Incorrect exception thrown with invalid category name");
+
+		Group group2 = new Group("Group");
+		Category category = new Category("name", 2);
+		Category category2 = new Category("name", 2);
+
+		group2.addCategory(category);
+
+		Exception e2 = assertThrows(IllegalArgumentException.class,
+				() -> group2.editCategory(category2.getCategoryName()));
+		assertEquals("Invalid name.", e2.getMessage(), "Incorrect exception thrown with invalid category name");
+	}
+
+	/**
+	 * This method tests the removeCategory method
+	 */
+	@Test
+	public void testRemoveCategory() {
+		Group group = new Group("Group");
+		Category category = new Category("name", 2);
+		group.addCategory(category);
+		group.removeCategory();
+		assertEquals(category.getCategoryName(), "name");
+	}
+
+	/**
+	 * This method tests the addTicket method
+	 */
+	@Test
+	public void testAddTicket() {
+		Group group = new Group("name");
+		Category category = new Category("name", 2);
+		Ticket ticket = new Ticket("name", "description", true);
+		group.addCategory(category);
+		category.addTicket(ticket);
+		assertEquals(category.getCategoryName(), "name");
+	}
 
 	/**
 	 * This method tests the editTicket method
