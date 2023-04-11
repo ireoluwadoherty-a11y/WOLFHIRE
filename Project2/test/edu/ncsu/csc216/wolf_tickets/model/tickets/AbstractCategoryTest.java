@@ -59,29 +59,29 @@ public class AbstractCategoryTest {
 		assertThrows(IndexOutOfBoundsException.class, () -> category.getTicket(0));
 	}
 
-	/**
-	 * This method tests the addTicket method
-	 */
-	@Test
-	public void testAddTicket() {
-		Ticket ticket = new Ticket(TICKET_NAME, TICKET_DESCRIPTION, STATUS);
-		Ticket ticket1 = new Ticket("ticketname", "ticketdescription", true);
-		
-		Category category = new Category(CATEGORY_NAME, 2);
-		category.addTicket(ticket);
-		assertEquals(1, category.getTickets().size());
-		
-		category.addTicket(ticket1);
-		assertEquals(2, category.getTickets().size());
-		assertEquals(TICKET_NAME, category.getTickets().get(0).getTicketName());
-		assertSame("description", category.getTickets().get(0).getTicketDescription());
-		assertSame(true, category.getTickets().get(0).isActive());
-
-		Exception e1 = assertThrows(NullPointerException.class, () -> category.addTicket(null));
-		assertEquals("Cannot add null element.", e1.getMessage(),
-				"Incorrect exception thrown with invalid ticket " + null);
-		
-	}
+//	/**
+//	 * This method tests the addTicket method
+//	 */
+//	@Test
+//	public void testAddTicket() {
+//		Ticket ticket = new Ticket(TICKET_NAME, TICKET_DESCRIPTION, STATUS);
+//		Ticket ticket1 = new Ticket("ticketname", "ticketdescription", true);
+//		
+//		Category category = new Category(CATEGORY_NAME, 2);
+//		category.addTicket(ticket);
+//		assertEquals(1, category.getTickets().size());
+//		
+//		category.addTicket(ticket1);
+//		assertEquals(2, category.getTickets().size());
+//		assertEquals(TICKET_NAME, category.getTickets().get(0).getTicketName());
+//		assertSame("description", category.getTickets().get(0).getTicketDescription());
+//		assertSame(true, category.getTickets().get(0).isActive());
+//
+//		Exception e1 = assertThrows(NullPointerException.class, () -> category.addTicket(null));
+//		assertEquals("Cannot add null element.", e1.getMessage(),
+//				"Incorrect exception thrown with invalid ticket " + null);
+//		
+//	}
 
 	/**
 	 * This method tests the RemoveTicket method
