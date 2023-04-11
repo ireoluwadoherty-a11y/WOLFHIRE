@@ -34,9 +34,7 @@ public class ActiveTicketList extends AbstractCategory {
 	 */
 	@Override
 	public void addTicket(Ticket t) {
-		if (t == null) {
-			throw new NullPointerException("Cannot add null element.");
-		} else if (t.isActive()) {
+		if (t.isActive()) {
 			tickets.add(t);
 		} else if (!t.isActive()) {
 			throw new IllegalArgumentException("Cannot add ticket to Active Tickets.");

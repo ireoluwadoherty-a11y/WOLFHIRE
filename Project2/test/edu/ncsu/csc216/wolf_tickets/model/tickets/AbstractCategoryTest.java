@@ -67,6 +67,8 @@ public class AbstractCategoryTest {
 		Ticket ticket = new Ticket(TICKET_NAME, TICKET_DESCRIPTION, STATUS);
 		
 		Category category = new Category(CATEGORY_NAME, 2);
+		
+		ticket.addCategory(category);
 		category.addTicket(ticket);
 		
 		assertEquals(1, category.getTickets().size());

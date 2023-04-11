@@ -45,10 +45,6 @@ public class ActiveTicketListTest {
 		Exception e1 = assertThrows(IllegalArgumentException.class, () -> list.addTicket(ticket));
 		assertEquals("Cannot add ticket to Active Tickets.", e1.getMessage());
 		
-		Exception e2 = assertThrows(NullPointerException.class,
-				() -> list.addTicket(null));
-		assertEquals("Cannot add null element.", e2.getMessage(), "Incorrect exception thrown with invalid ticket " + null);
-	
 	}
 	
 	/**
