@@ -34,7 +34,8 @@ public class Category extends AbstractCategory implements Comparable<Category> {
 	public String[][] getTicketsAsArray() {
 		String[][] ticketsArray = new String[super.getTickets().size()][1];
 		for (int i = 0; i < super.getTickets().size(); i++) {
-			ticketsArray[i][0] = super.getTickets().get(i).getTicketName();
+			int idx = i;
+			ticketsArray[i][0] = super.getTicket(idx).getTicketName();
 		}
 		return ticketsArray;
 	}
