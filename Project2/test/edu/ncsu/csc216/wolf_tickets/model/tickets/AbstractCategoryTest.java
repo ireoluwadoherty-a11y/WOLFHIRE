@@ -59,14 +59,6 @@ public class AbstractCategoryTest {
 		assertThrows(IndexOutOfBoundsException.class, () -> category.getTicket(0));
 	}
 
-//	/**
-//	 * This method test getCompletedCount method
-//	 */
-//	@Test
-//	void testGetCompletedCount() {
-//		fail("Not yet implemented");
-//	}
-
 	/**
 	 * This method tests the addTicket method
 	 */
@@ -114,15 +106,5 @@ public class AbstractCategoryTest {
 		assertThrows(IndexOutOfBoundsException.class, () -> category.removeTicket(21));
 		
 	}
-
-
-//	/**
-//	 * This method tests the completedTicket method
-//	 */
-//	@Test
-//	void testCompleteTicket() {
-//		fail("Not yet implemented");
-//	}
-
 
 }

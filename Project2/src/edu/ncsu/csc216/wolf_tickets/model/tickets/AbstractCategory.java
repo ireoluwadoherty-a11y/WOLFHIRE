@@ -81,6 +81,7 @@ public abstract class AbstractCategory {
 	 * @param t Ticket to be added
 	 */
 	public void addTicket(Ticket t) {
+		t.addCategory(this);
 		tickets.add(t);
 	}
 
