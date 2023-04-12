@@ -211,7 +211,7 @@ public class Group {
 	 */
 	public void removeCategory() {
 		if (ActiveTicketList.ACTIVE_TASKS_NAME.equals(currentCategory.getCategoryName())) {
-			throw new IllegalArgumentException("The Active Tickets list may not be edited.");
+			throw new IllegalArgumentException("The Active Tickets list may not be deleted.");
 		}
 		for (int i = 0; i < categories.size(); i++) {
 			if (currentCategory.getCategoryName().equals(categories.get(i).getCategoryName())) {
