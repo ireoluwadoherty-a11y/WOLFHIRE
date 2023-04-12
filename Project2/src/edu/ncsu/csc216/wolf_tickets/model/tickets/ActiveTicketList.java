@@ -70,9 +70,19 @@ public class ActiveTicketList extends AbstractCategory {
 	@Override
 	public String[][] getTicketsAsArray() {
 		String[][] ticketsArray = new String[super.getTickets().size()][2];
-		for (int i = 0; i < super.getTickets().size(); i++) {
-			ticketsArray[i][0] = ACTIVE_TASKS_NAME;
-			ticketsArray[i][1] = super.getTickets().get(i).getTicketName();
+		Ticket ticket = new Ticket("name", "description", true);
+
+		if (ticket.isActive()) {
+			for (int i = 0; i < super.getTickets().size(); i++) {
+				ticketsArray[i][0] = ACTIVE_TASKS_NAME;
+				ticketsArray[i][1] = super.getTickets().get(i).getTicketName();
+			}
+		}
+		if (!ticket.isActive()) {
+			for (int i = 0; i < super.getTickets().size(); i++) {
+				ticketsArray[i][0] = super.getCategoryName();
+				ticketsArray[i][1] = super.getTickets().get(i).getTicketName();
+			}
 			
 		}
 		return ticketsArray;
@@ -82,7 +92,7 @@ public class ActiveTicketList extends AbstractCategory {
 	 * Clears the ActiveTicketList of all tickets
 	 */
 	public void clearTickets() {
-		for(int i = super.getTickets().size() - 1; i >= 0; i--) {
+		for (int i = super.getTickets().size() - 1; i >= 0; i--) {
 			super.removeTicket(i);
 		}
 	}
