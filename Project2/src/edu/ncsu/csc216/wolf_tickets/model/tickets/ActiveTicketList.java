@@ -58,6 +58,7 @@ public class ActiveTicketList extends AbstractCategory {
 		} else {
 			throw new IllegalArgumentException("The Active Tickets list may not be edited.");
 		}
+		this.categoryName = categoryName;
 	}
 
 	/**
