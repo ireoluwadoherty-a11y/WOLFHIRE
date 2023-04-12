@@ -125,6 +125,7 @@ public abstract class AbstractCategory {
 				tickets.remove(i);
 				completedCount++;
 			}
+			completedCount++;
 		}
 		
 	}
