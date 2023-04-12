@@ -54,7 +54,7 @@ public class ActiveTicketList extends AbstractCategory {
 
 		}
 		if (categoryName.equals(ACTIVE_TASKS_NAME)) {
-			super.setCategoryName(categoryName);
+			super.setCategoryName(ACTIVE_TASKS_NAME);
 		} else {
 			throw new IllegalArgumentException("The Active Tickets list may not be edited.");
 		}
@@ -70,20 +70,10 @@ public class ActiveTicketList extends AbstractCategory {
 	@Override
 	public String[][] getTicketsAsArray() {
 		String[][] ticketsArray = new String[super.getTickets().size()][2];
-		Ticket ticket = new Ticket("name", "description", true);
+		for (int i = 0; i < super.getTickets().size(); i++) {
+			ticketsArray[i][0] = super.getTickets().get(i).getCategoryName();
+			ticketsArray[i][1] = super.getTickets().get(i).getTicketName();
 
-		if (ticket.isActive()) {
-			for (int i = 0; i < super.getTickets().size(); i++) {
-				ticketsArray[i][0] = ACTIVE_TASKS_NAME;
-				ticketsArray[i][1] = super.getTickets().get(i).getTicketName();
-			}
-		}
-		if (!ticket.isActive()) {
-			for (int i = 0; i < super.getTickets().size(); i++) {
-				ticketsArray[i][0] = super.getTickets().get(i).getCategoryName();
-				ticketsArray[i][1] = super.getTickets().get(i).getTicketName();
-			}
-			
 		}
 		return ticketsArray;
 	}
