@@ -35,7 +35,7 @@ public class ActiveTicketList extends AbstractCategory {
 	@Override
 	public void addTicket(Ticket t) {
 		if (t.isActive()) {
-			tickets.add(t);
+			super.addTicket(t);
 		} else if (!t.isActive()) {
 			throw new IllegalArgumentException("Cannot add ticket to Active Tickets.");
 		}

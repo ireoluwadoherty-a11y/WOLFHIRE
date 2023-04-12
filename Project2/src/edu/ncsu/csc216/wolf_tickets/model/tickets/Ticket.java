@@ -142,11 +142,13 @@ public class Ticket {
 	 * current Ticket instance via the Category.completeTicket(Ticket) method.
 	 */
 	public void completeTicket() {
-		Ticket t = new Ticket(this.ticketName, this.ticketDescription, this.active);
+		Ticket ticket = new Ticket(this.ticketName, this.ticketDescription, this.active);
 		for (int i = 0; i < categories.size(); i++) {
-			categories.get(i).completeTicket(t);
+			for(int j = 0; j < categories.get(i).getTickets().size(); j++) {
+				categories.get(i).getTicket(j);
+			}
+			categories.get(i).completeTicket(ticket);
 		}
-		
 	}
 
 	/**
