@@ -50,7 +50,7 @@ public class ActiveTicketList extends AbstractCategory {
 	public void setCategoryName(String categoryName) {
 
 		if (categoryName == null || "".equals(categoryName)) {
-			throw new IllegalArgumentException("Invalid name.");
+			throw new IllegalArgumentException("The Active Tickets list may not be edited.");
 
 		}
 		if (categoryName.equals(ACTIVE_TASKS_NAME)) {
