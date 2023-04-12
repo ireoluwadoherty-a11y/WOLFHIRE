@@ -34,7 +34,7 @@ public class CategoryTest {
 		category.addTicket(ticket1);
 
 		String[][] arr = category.getTicketsAsArray();
-		assertEquals(TICKET_NAME, arr[0][0]);
+		assertEquals(TICKET_NAME, arr[0][1]);
 	}
 
 
