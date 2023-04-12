@@ -123,8 +123,8 @@ public abstract class AbstractCategory {
 		for (int i = 0; i < tickets.size(); i++) {
 			if (t == tickets.get(i)) {
 				tickets.remove(i);
-				completedCount++;
 			}
+			completedCount++;
 		}
 	}
 
