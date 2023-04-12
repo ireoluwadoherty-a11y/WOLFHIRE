@@ -124,8 +124,8 @@ public abstract class AbstractCategory {
 			if (t == tickets.get(i)) {
 				tickets.remove(i);
 			}
+			completedCount++;
 		}
-		completedCount++;
 	}
 
 	/**
