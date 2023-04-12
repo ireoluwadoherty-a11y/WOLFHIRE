@@ -123,18 +123,18 @@ public class Ticket {
 		if (category == null) {
 			throw new IllegalArgumentException("Incomplete ticket information.");
 		}
-		
+
 		boolean categoryIsAlreadyRegistered = false;
 		for (int i = 0; i < categories.size(); i++) {
 			if (category == categories.get(i)) {
 				categoryIsAlreadyRegistered = true;
 			}
 		}
-		
-		if(!categoryIsAlreadyRegistered) {
+
+		if (!categoryIsAlreadyRegistered) {
 			categories.add(category);
 		}
-		
+
 	}
 
 	/**
@@ -143,16 +143,7 @@ public class Ticket {
 	 */
 	public void completeTicket() {
 		setActive(false);
-		completeTicket();
-		
-//		
-//		Ticket ticket = new Ticket(this.ticketName, this.ticketDescription, this.active);
-//		for (int i = 0; i < categories.size(); i++) {
-//			for(int j = 0; j < categories.get(i).getTickets().size(); j++) {
-//				categories.get(i).getTicket(j);
-//			}
-//			categories.get(i).completeTicket(ticket);
-//		}
+		categories.get(0).completeTicket(this);
 	}
 
 	/**
