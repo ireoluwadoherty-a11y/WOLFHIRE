@@ -54,7 +54,7 @@ public class ActiveTicketList extends AbstractCategory {
 
 		}
 		if (categoryName.equals(ACTIVE_TASKS_NAME)) {
-			super.setCategoryName(ACTIVE_TASKS_NAME);
+			super.setCategoryName(categoryName);
 		} else {
 			throw new IllegalArgumentException("The Active Tickets list may not be edited.");
 		}
@@ -73,11 +73,10 @@ public class ActiveTicketList extends AbstractCategory {
 		for (int i = 0; i < super.getTickets().size(); i++) {
 			if (super.getTickets().get(i).isActive()) {
 				ticketsArray[i][0] = ACTIVE_TASKS_NAME;
-				ticketsArray[i][1] = super.getTickets().get(i).getTicketName();
-			} else if (!super.getTickets().get(i).isActive()) {
+			} else {
 				ticketsArray[i][0] = super.getCategoryName();
-				ticketsArray[i][1] = super.getTickets().get(i).getTicketName();
 			}
+			ticketsArray[i][1] = super.getTickets().get(i).getTicketName();
 		}
 		return ticketsArray;
 	}
