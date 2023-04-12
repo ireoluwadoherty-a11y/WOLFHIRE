@@ -49,5 +49,4 @@ public class Category extends AbstractCategory implements Comparable<Category> {
 	public int compareTo(Category o) {
 		return super.getCategoryName().toLowerCase().compareTo(o.getCategoryName().toLowerCase());
 	}
-
 }
