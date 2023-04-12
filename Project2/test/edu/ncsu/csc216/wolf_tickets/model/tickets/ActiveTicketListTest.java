@@ -22,11 +22,11 @@ public class ActiveTicketListTest {
 	
 		Exception e1 = assertThrows(IllegalArgumentException.class,
 				() -> list.setCategoryName(null));
-		assertEquals("Invalid name.", e1.getMessage());
+		assertEquals("The Active Tickets list may not be edited.", e1.getMessage());
 		
 		Exception e2 = assertThrows(IllegalArgumentException.class,
 				() -> list.setCategoryName(""));
-		assertEquals("Invalid name.", e2.getMessage());
+		assertEquals("The Active Tickets list may not be edited.", e2.getMessage());
 		
 		Exception e3 = assertThrows(IllegalArgumentException.class,
 				() -> list.setCategoryName("NAME"));
