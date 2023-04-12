@@ -54,11 +54,11 @@ public class ActiveTicketList extends AbstractCategory {
 
 		}
 		if (categoryName.equals(ACTIVE_TASKS_NAME)) {
-			super.setCategoryName(categoryName);
+			super.categoryName = categoryName;
 		} else {
 			throw new IllegalArgumentException("The Active Tickets list may not be edited.");
 		}
-		this.categoryName = categoryName;
+		super.categoryName = categoryName;
 	}
 
 	/**
