@@ -120,14 +120,12 @@ public abstract class AbstractCategory {
 	 * @param t ticket to be removed
 	 */
 	public void completeTicket(Ticket t) {
-		for (int i = 1; i < tickets.size(); i++) {
+		for (int i = 0; i < tickets.size(); i++) {
 			if (t == tickets.get(i)) {
 				tickets.remove(i);
-				completedCount++;
 			}
-			completedCount++;
 		}
-		
+		completedCount++;
 	}
 
 	/**
