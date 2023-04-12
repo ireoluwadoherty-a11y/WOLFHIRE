@@ -71,11 +71,7 @@ public class ActiveTicketList extends AbstractCategory {
 	public String[][] getTicketsAsArray() {
 		String[][] ticketsArray = new String[super.getTickets().size()][2];
 		for (int i = 0; i < super.getTickets().size(); i++) {
-			if (super.getTickets().get(i).isActive()) {
-				ticketsArray[i][0] = ACTIVE_TASKS_NAME;
-			} else {
-				ticketsArray[i][0] = super.getCategoryName();
-			}
+			ticketsArray[i][0] = super.getCategoryName();
 			ticketsArray[i][1] = super.getTickets().get(i).getTicketName();
 		}
 		return ticketsArray;
