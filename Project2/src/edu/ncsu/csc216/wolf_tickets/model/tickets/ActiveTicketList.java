@@ -80,7 +80,7 @@ public class ActiveTicketList extends AbstractCategory {
 		}
 		if (!ticket.isActive()) {
 			for (int i = 0; i < super.getTickets().size(); i++) {
-				ticketsArray[i][0] = super.getCategoryName();
+				ticketsArray[i][0] = super.getTickets().get(i).getCategoryName();
 				ticketsArray[i][1] = super.getTickets().get(i).getTicketName();
 			}
 			
