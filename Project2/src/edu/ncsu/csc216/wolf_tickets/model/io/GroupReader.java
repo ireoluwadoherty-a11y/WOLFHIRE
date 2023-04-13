@@ -9,6 +9,7 @@ import java.util.Scanner;
 
 import edu.ncsu.csc216.wolf_tickets.model.group.Group;
 import edu.ncsu.csc216.wolf_tickets.model.tickets.AbstractCategory;
+import edu.ncsu.csc216.wolf_tickets.model.tickets.ActiveTicketList;
 import edu.ncsu.csc216.wolf_tickets.model.tickets.Category;
 import edu.ncsu.csc216.wolf_tickets.model.tickets.Ticket;
 
@@ -72,6 +73,7 @@ public class GroupReader {
 			throw new IllegalArgumentException("Unable to load file.");
 		}
 		fileReader.close();
+		group.setCurrentCategory(ActiveTicketList.ACTIVE_TASKS_NAME);
 		return group;
 
 	}
