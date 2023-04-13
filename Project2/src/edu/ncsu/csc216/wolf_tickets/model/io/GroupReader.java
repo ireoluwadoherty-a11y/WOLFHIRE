@@ -138,7 +138,7 @@ public class GroupReader {
 	 */
 	private static Ticket processTicket(AbstractCategory category, String ticketText) {
 		String ticketName = null;
-		String ticketDetails = null;
+		String ticketDetails = "";
 		boolean active = false;
 		String ticketInfo = null;
 		Ticket ticket = null;
@@ -149,7 +149,10 @@ public class GroupReader {
 		ticketReader = new Scanner(ticketText);
 		ticketReader.useDelimiter("\\n");
 		ticketInfo = ticketReader.next();
-		ticketDetails = ticketReader.next();
+		if (ticketReader.hasNext()) {
+			ticketDetails = ticketReader.next();
+		}
+		
 
 		ticketInfoReader = new Scanner(ticketInfo);
 		ticketInfoReader.useDelimiter(",");

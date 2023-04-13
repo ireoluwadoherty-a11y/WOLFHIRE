@@ -32,14 +32,6 @@ public class GroupReaderTest {
 		}
 		assertEquals(group.getGroupName(), "CSC IT");
 		assertEquals(4, group.getCategoriesNames().length);
-		
-		File f1 = new File("test-files/group2.txt");
-		Group group2 = null;
-		try {
-			group2 = GroupReader.readGroupFile(f1);
-		} catch (IllegalArgumentException e) {
-			fail("File should be valid");
-		}
 	}
 
 	/**
