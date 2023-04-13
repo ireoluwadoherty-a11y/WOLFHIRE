@@ -11,8 +11,6 @@ import edu.ncsu.csc216.wolf_tickets.model.group.Group;
 import edu.ncsu.csc216.wolf_tickets.model.tickets.AbstractCategory;
 import edu.ncsu.csc216.wolf_tickets.model.tickets.Category;
 import edu.ncsu.csc216.wolf_tickets.model.tickets.Ticket;
-import edu.ncsu.csc216.wolf_tickets.model.util.ISortedList;
-import edu.ncsu.csc216.wolf_tickets.model.util.SortedList;
 
 /**
  * Reads files for the Group class
@@ -32,7 +30,7 @@ public class GroupReader {
 	public static Group readGroupFile(File groupFile) {
 		Scanner fileReader = null;
 		Group group = null;
-		ISortedList<Category> categories = new SortedList<Category>();
+//		ISortedList<Category> categories = new SortedList<Category>();
 		Category category;
 
 		try {
