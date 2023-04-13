@@ -102,7 +102,6 @@ public class Group {
 	 * @param category retrieved from Category
 	 */
 	public void addCategory(Category category) {
-		Category category1 = new Category(category.getCategoryName(), category.getCompletedCount());
 		for (int i = 0; i < categories.size(); i++) {
 			String name = categories.get(i).getCategoryName();
 			if (name.toLowerCase().equals(category.getCategoryName().toLowerCase())) {
@@ -112,8 +111,9 @@ public class Group {
 		if (category.getCategoryName().toLowerCase().equals(ActiveTicketList.ACTIVE_TASKS_NAME.toLowerCase())) {
 			throw new IllegalArgumentException("Invalid name.");
 		}
-		categories.add(category1);
+		categories.add(category);
 		setCurrentCategory(category.getCategoryName());
+		getActiveTicketList();
 		isChanged = true;
 	}
 

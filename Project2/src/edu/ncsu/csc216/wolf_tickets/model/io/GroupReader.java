@@ -59,7 +59,7 @@ public class GroupReader {
 				categoryToken = categoryReader.next();
 				try {
 					category = processCategory(categoryToken);
-					categories.add(category);
+//					categories.add(category);
 					group.addCategory(category);
 				} catch (Exception e) {
 					categoryReader.close();
@@ -153,12 +153,13 @@ public class GroupReader {
 		ticketDetails = ticketReader.next();
 
 		ticketInfoReader = new Scanner(ticketInfo);
-		ticketInfoReader.useDelimiter("\\n");
+		ticketInfoReader.useDelimiter(",");
 		ticketName = ticketInfoReader.next();
 		if (ticketInfoReader.hasNext()) {
 			active = true;
 		}
-
+		
+		ticketName = ticketName.substring(1);
 		ticketReader.close();
 		ticketInfoReader.close();
 		try {
