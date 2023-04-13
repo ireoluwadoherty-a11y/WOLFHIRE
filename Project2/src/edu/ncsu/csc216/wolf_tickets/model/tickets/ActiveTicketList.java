@@ -66,7 +66,7 @@ public class ActiveTicketList extends AbstractCategory {
 	 * Category that the Ticket belongs to (or at least the Category at index 0) and
 	 * the name of the Ticket.
 	 * 
-	 * @returns a string double array of writing tickets as an array
+	 * @return ticketsArray a string double array of writing tickets as an array
 	 */
 	@Override
 	public String[][] getTicketsAsArray() {
