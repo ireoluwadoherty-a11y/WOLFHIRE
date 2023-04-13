@@ -143,7 +143,9 @@ public class Ticket {
 	 */
 	public void completeTicket() {
 		setActive(false);
-		categories.get(0).completeTicket(this);
+		for (int i = 0; i < categories.size(); i++) {
+			categories.get(i).completeTicket(this);
+		}
 	}
 
 	/**
