@@ -202,12 +202,15 @@ public class Group {
 				throw new IllegalArgumentException("Invalid name.");
 			}
 		}
-		currentCategory.setCategoryName(categoryName);
+		Category currentStorage = (Category) getCurrentCategory();
+		removeCategory();
+		currentStorage.setCategoryName(categoryName);
+		addCategory(currentStorage);
 		isChanged = true;
 	}
 
 	/**
-	 * method removes the category selected
+	 * method removes the current category
 	 */
 	public void removeCategory() {
 		if (ActiveTicketList.ACTIVE_TASKS_NAME.equals(currentCategory.getCategoryName())) {

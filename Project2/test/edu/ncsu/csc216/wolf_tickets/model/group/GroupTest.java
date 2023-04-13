@@ -111,12 +111,27 @@ public class GroupTest {
 		Group group2 = new Group("Group");
 		Category category = new Category("name", 2);
 		Category category2 = new Category("name", 2);
-
+		Category category3 = new Category("new name", 2);
+		Category category4 = new Category("newer name", 2);
+		Category category5 = new Category("newest name", 3);
+		
 		group2.addCategory(category);
+		group2.addCategory(category3);
+		group2.addCategory(category4);
+		group2.addCategory(category5);
+		
+		group2.editCategory("brand new name");
+		assertEquals(group2.getCurrentCategory().getCategoryName(), "brand new name");
+		
+		group2.getCategoriesNames();
 
 		Exception e2 = assertThrows(IllegalArgumentException.class,
 				() -> group2.editCategory(category2.getCategoryName()));
 		assertEquals("Invalid name.", e2.getMessage(), "Incorrect exception thrown with invalid category name");
+		
+		
+		
+		
 	}
 
 	/**
