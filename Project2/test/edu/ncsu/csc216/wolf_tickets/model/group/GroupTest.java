@@ -122,8 +122,6 @@ public class GroupTest {
 		
 		group2.editCategory("brand new name");
 		assertEquals(group2.getCurrentCategory().getCategoryName(), "brand new name");
-		
-		group2.getCategoriesNames();
 
 		Exception e2 = assertThrows(IllegalArgumentException.class,
 				() -> group2.editCategory(category2.getCategoryName()));
