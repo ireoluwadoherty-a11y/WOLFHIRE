@@ -26,7 +26,6 @@ public class GroupReader {
 	 * 
 	 * @param groupFile file to be read
 	 * @return group data in the file
-	 * @throws FileNotFoundException if file is not found
 	 */
 	public static Group readGroupFile(File groupFile) {
 		Scanner fileReader = null;

@@ -1,0 +1,1 @@
+memberSearchIndex = [{"p":"edu.ncsu.csc216.wolf_tickets.model.io","c":"GroupReader","l":"GroupReader()","u":"%3Cinit%3E()"},{"p":"edu.ncsu.csc216.wolf_tickets.model.io","c":"GroupReader","l":"readGroupFile(File)","u":"readGroupFile(java.io.File)"}];updateSearchResults();
