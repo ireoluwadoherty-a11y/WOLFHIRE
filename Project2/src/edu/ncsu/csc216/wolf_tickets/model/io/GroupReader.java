@@ -90,7 +90,6 @@ public class GroupReader {
 		Scanner categoryInfoReader = new Scanner(categoryText);
 
 		categoryInfoReader.useDelimiter(",");
-		processTicket(category, categoryText);
 		String categoryName = null;
 		String completedCountString = null;
 		int completedCount = 0;
