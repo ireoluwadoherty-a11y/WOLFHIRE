@@ -7,8 +7,7 @@ import org.junit.jupiter.api.Test;
 /**
  * This class tests the Category class
  * 
- * @author Merilyn Thomas
- * @author Lyn Grimes
+ * @author Ireoluwatomi Debayo-Doherty
  *
  */
 public class CategoryTest {

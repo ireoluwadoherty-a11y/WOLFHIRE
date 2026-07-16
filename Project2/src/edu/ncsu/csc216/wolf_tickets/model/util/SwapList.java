@@ -8,8 +8,7 @@ package edu.ncsu.csc216.wolf_tickets.model.util;
  * Objects can be swapped with the object that comes immediately before them,
  * immediately after them, the front object, or the back object.
  * 
- * @author Merilyn Thomas
- * @author Lyn Grimes
+ * @author Ireoluwatomi Debayo-Doherty
  *
  * @param <E> a generic type parameter
  */

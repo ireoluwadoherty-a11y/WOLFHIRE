@@ -13,8 +13,7 @@ import edu.ncsu.csc216.wolf_tickets.model.tickets.Ticket;
 /**
  * This class tests the Group class
  * 
- * @author Merilyn Thomas
- * @author Lyn Grimes
+ * @author Ireoluwatomi Debayo-Doherty
  *
  */
 public class GroupTest {

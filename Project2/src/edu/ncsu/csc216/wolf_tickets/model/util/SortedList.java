@@ -7,8 +7,7 @@ package edu.ncsu.csc216.wolf_tickets.model.util;
  * This is a node based list that keeps its objects in sorted order based on the
  * comparable interface.
  * 
- * @author Merilyn Thomas
- * @author Lyn Grimes
+ * @author Ireoluwatomi Debayo-Doherty
  *
  * @param <E> a generic type parameter
  */

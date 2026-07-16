@@ -6,8 +6,7 @@ import org.junit.jupiter.api.Test;
 
 /**
  * This class tests the ActiveTicketList class
- * @author Merilyn Thomas 
- * @author Lyn Grimes
+ * @author Ireoluwatomi Debayo-Doherty 
  *
  */
 public class ActiveTicketListTest {

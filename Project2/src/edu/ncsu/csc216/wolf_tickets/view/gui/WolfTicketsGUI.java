@@ -45,8 +45,6 @@ import edu.ncsu.csc216.wolf_tickets.model.tickets.Ticket;
  * Container for the WolfTickets project that provides the user the ability
  * to interact with groups, ticket lists, and tickets.
  * 
- * @author Dr. Sarah Heckman
- * @author Dr. Sterling McLeod
  */
 public class WolfTicketsGUI extends JFrame implements ActionListener {
 	

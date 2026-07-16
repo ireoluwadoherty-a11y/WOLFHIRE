@@ -4,9 +4,6 @@ package edu.ncsu.csc216.wolf_tickets.model.util;
  * Interface for a list that changes the position of elements through
  * swap operations. 
  * 
- * @author Dr. Sarah Heckman
- * @author Dr. Sterling McLeod
- *
  * @param <E> type for the ISwapList
  */
 public interface ISwapList<E> {

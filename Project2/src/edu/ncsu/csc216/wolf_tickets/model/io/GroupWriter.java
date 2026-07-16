@@ -14,8 +14,7 @@ import edu.ncsu.csc216.wolf_tickets.model.util.ISwapList;
 
 /**
  * This class recieves a file and writes a sortedList of categories to the file
- * @author Merilyn Thomas
- * @author Lyn Grimes
+ * @author Ireoluwatomi Debayo-Doherty
  *
  */
 public class GroupWriter {

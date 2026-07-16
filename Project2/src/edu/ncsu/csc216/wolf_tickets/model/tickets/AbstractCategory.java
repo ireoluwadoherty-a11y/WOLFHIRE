@@ -9,8 +9,7 @@ import edu.ncsu.csc216.wolf_tickets.model.util.SwapList;
 /**
  * Abstract class at the top of the hierarchy for categories
  * 
- * @author Merilyn Thomas
- * @author Lyn Grimes
+ * @author Ireoluwatomi Debayo-Doherty
  *
  */
 public abstract class AbstractCategory {

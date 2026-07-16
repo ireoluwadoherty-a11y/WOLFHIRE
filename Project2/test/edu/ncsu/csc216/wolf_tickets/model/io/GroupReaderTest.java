@@ -12,8 +12,7 @@ import edu.ncsu.csc216.wolf_tickets.model.group.Group;
 /**
  * This class tests the GroupReader class
  * 
- * @author Merilyn Thomas
- * @author Lyn Grimes
+ * @author Ireoluwatomi Debayo-Doherty
  *
  */
 public class GroupReaderTest {

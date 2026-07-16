@@ -4,8 +4,6 @@ package edu.ncsu.csc216.wolf_tickets.model.util;
  * Interface for a list that keeps objects in sorted order as defined by the
  * Comparable interface.
  * 
- * @author Dr. Sarah Heckman
- * @author Dr. Sterling McLeod 
  * 
  * @param <E> type for ISortedList; must implement Comparable
  */

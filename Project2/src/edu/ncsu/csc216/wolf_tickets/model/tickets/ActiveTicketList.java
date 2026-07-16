@@ -10,8 +10,7 @@ import edu.ncsu.csc216.wolf_tickets.model.util.SwapList;
  * the active tickets that will always be named "Active Tickets" and that is
  * always constructed with no active tickets.
  * 
- * @author Merilyn Thomas
- * @author Lyn Grimes
+ * @author Ireoluwatomi Debayo-Doherty
  *
  */
 public class ActiveTicketList extends AbstractCategory {

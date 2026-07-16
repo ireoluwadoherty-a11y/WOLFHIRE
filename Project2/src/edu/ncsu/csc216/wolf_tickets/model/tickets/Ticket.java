@@ -11,8 +11,7 @@ import edu.ncsu.csc216.wolf_tickets.model.util.SwapList;
  * categories, and this class can access the name of the category the ticket is
  * stored in.
  * 
- * @author Merilyn Thomas
- * @author Lyn Grimes
+ * @author Ireoluwatomi Debayo-Doherty
  *
  */
 public class Ticket {

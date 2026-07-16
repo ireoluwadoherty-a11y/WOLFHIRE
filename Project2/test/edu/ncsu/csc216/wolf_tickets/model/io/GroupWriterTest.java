@@ -15,8 +15,7 @@ import edu.ncsu.csc216.wolf_tickets.model.util.SortedList;
 /**
  * This class tests the GroupWriter class
  * 
- * @author Merilyn Thomas
- * @author Lyn Grimes
+ * @author Ireoluwatomi Debayo-Doherty
  *
  */
 public class GroupWriterTest {

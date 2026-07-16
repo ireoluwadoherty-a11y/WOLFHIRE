@@ -16,8 +16,7 @@ import edu.ncsu.csc216.wolf_tickets.model.util.SortedList;
  * Manages the data of a group object. Allows modification of a group's
  * parameters, as well as the categories and tickets within a group
  * 
- * @author Merilyn Thomas
- * @author Lyn Grimes
+ * @author Ireoluwatomi Debayo-Doherty
  *
  */
 public class Group {
